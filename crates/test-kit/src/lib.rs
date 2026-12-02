@@ -117,7 +117,7 @@ impl<Out> PollReadyExt<Out> for Poll<Out> {
 // Probe self-tests: panics are the assertion signal.
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
-    use super::{assert_pending, assert_ready, busy_block_on, noop_context, noop_waker, poll_once};
+    use super::{assert_pending, assert_ready, busy_block_on, noop_context, poll_once};
 
     /// Every probe surface resolves an immediately-ready future.
     #[test]
@@ -133,8 +133,8 @@ mod tests {
         assert_eq!(out, 3);
     }
 
-    /// A never-ready future parks through every probe (the Pending
-    /// arms of assert_pending and the helper's None mapping).
+    /// A never-ready future parks through every probe (the `Pending`
+    /// arms of assert_pending and the helper's `None` mapping).
     #[test]
     fn never_ready_parks_through_every_probe() {
         struct Never;
