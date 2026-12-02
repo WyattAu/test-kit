@@ -1,0 +1,23 @@
+[package]
+name = "test-kit"
+description = "Executor probes and poll assertion helpers for async tests: deterministic busy_block_on, noop contexts, Ready/Pending assertions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+iai-callgrind.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L0" # zero estate deps: leaf position
+
+[package.metadata.notes]
+hot-path = "test-side tooling; panics are the assertion signal; std posture"
+purpose = "roadmap Part 7 R-1: the async-test patterns estate crates kept copy-pasting"
