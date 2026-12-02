@@ -134,7 +134,8 @@ mod tests {
     }
 
     /// A never-ready future parks through every probe (the `Pending`
-    /// arms of assert_pending and the helper's `None` mapping).
+    /// arms of `assert_pending` and the helper's `None` mapping are both
+    /// exercised).
     #[test]
     fn never_ready_parks_through_every_probe() {
         struct Never;
