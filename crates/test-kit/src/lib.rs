@@ -126,7 +126,6 @@ mod tests {
         assert_eq!(poll_once(fut), Some(5));
         let fut = pin!(async { "x" });
         assert_eq!(assert_ready(fut), "x");
-        let w = noop_waker();
         let mut cx = noop_context();
         let mut fut = pin!(async { true });
         assert!(fut.as_mut().poll(&mut cx).is_ready());
