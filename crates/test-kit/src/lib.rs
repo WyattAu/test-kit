@@ -117,7 +117,7 @@ impl<Out> PollReadyExt<Out> for Poll<Out> {
 // Probe self-tests: panics are the assertion signal.
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
-    use super::{assert_pending, assert_ready, busy_block_on, noop_context, poll_once};
+    use super::{assert_pending, assert_ready, busy_block_on, noop_context, noop_waker, poll_once};
 
     /// Every probe surface resolves an immediately-ready future.
     #[test]
@@ -149,6 +149,13 @@ mod tests {
         assert_pending(fut);
         let fut = pin!(Never);
         assert_eq!(poll_once(fut), None);
+        // the builder surface: noop_waker feeds noop_context, both of
+        // which drive the probes above
+        let waker = noop_waker();
+        let mut cx = noop_context();
+        let mut ready = pin!(async { 1u64 });
+        assert!(matches!(ready.as_mut().poll(&mut cx), Poll::Ready(1)));
+        let _ = waker;
     }
 
     use core::future::Future;
