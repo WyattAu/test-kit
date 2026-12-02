@@ -112,3 +112,46 @@ impl<Out> PollReadyExt<Out> for Poll<Out> {
         }
     }
 }
+
+#[cfg(test)]
+// Probe self-tests: panics are the assertion signal.
+#[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+mod tests {
+    use super::{assert_pending, assert_ready, busy_block_on, noop_context, noop_waker, poll_once};
+
+    /// Every probe surface resolves an immediately-ready future.
+    #[test]
+    fn ready_paths_resolve() {
+        let fut = pin!(async { 5u64 });
+        assert_eq!(poll_once(fut), Some(5));
+        let fut = pin!(async { "x" });
+        assert_eq!(assert_ready(fut), "x");
+        let w = noop_waker();
+        let mut cx = noop_context();
+        let mut fut = pin!(async { true });
+        assert!(fut.as_mut().poll(&mut cx).is_ready());
+        let out = busy_block_on(async { 3u64 });
+        assert_eq!(out, 3);
+    }
+
+    /// A never-ready future parks through every probe (the Pending
+    /// arms of assert_pending and the helper's None mapping).
+    #[test]
+    fn never_ready_parks_through_every_probe() {
+        struct Never;
+        impl Future for Never {
+            type Output = u8;
+            fn poll(self: core::pin::Pin<&mut Self>, _: &mut Context<'_>) -> Poll<u8> {
+                Poll::Pending
+            }
+        }
+        let fut = pin!(Never);
+        assert_pending(fut);
+        let fut = pin!(Never);
+        assert_eq!(poll_once(fut), None);
+    }
+
+    use core::future::Future;
+    use core::pin::pin;
+    use core::task::{Context, Poll};
+}
