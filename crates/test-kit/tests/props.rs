@@ -88,9 +88,10 @@ fn noop_context_is_reusable() {
     assert!(assert_ready(fut));
 }
 
-/// Direct surface coverage: noop_waker/noop_context builders and the
-/// busy_block_on Pending arm (a yield-then-complete future parks once
-/// and resolves on the second poll through the yield loop).
+/// Direct surface coverage: `noop_waker`/`noop_context` builders and
+/// the `busy_block_on` Pending arm (a yield-then-complete future
+/// parks once and resolves on the second poll through the yield
+/// loop).
 #[test]
 fn probe_surface_direct() {
     use std::pin::pin;
@@ -118,7 +119,7 @@ fn probe_surface_direct() {
         "parks once"
     );
     assert!(
-        matches!(fut.as_mut().poll(&mut cx), Poll::Ready(Some(42))),
+        matches!(fut.as_mut().poll(&mut cx), Poll::Ready(42)),
         "resolves after the park"
     );
 }
