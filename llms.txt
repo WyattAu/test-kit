@@ -1,10 +1,10 @@
 # test-kit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Executor probes and poll assertion helpers for async tests: deterministic busy_block_on, noop contexts, Ready/Pending assertions. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [test-kit](https://docs.rs/test-kit): v?, 
+- [test-kit](https://docs.rs/test-kit): v0.1.0, Executor probes and poll assertion helpers for async tests: deterministic busy_block_on, noop contexts, Ready/Pending assertions
 
 ## Docs
 
