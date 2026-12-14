@@ -10,6 +10,11 @@ authors.workspace = true
 [dependencies]
 
 [dev-dependencies]
+
+# iai-callgrind drives valgrind/callgrind subprocesses and does not compile
+# for wasm (serde over OsString) (io-lanes 2026-12-13): it is a native-only
+# bench dependency; the unit tests still run under wasmtime.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
 iai-callgrind.workspace = true
 
 [lints]

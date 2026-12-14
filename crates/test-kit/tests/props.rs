@@ -30,6 +30,9 @@ impl Future for Flag {
     }
 }
 
+// Native-only: wasm32-wasip1 has no threads, so std::thread::spawn
+// panics at runtime (io-lanes 2026-12-13).
+#[cfg(not(target_family = "wasm"))]
 #[test]
 fn busy_block_on_resolves_through_a_peer_thread() {
     let flag = Arc::new(AtomicBool::new(false));
