@@ -6,9 +6,9 @@
 
 Testing futures without an executor runtime is awkward: `tokio::test` pulls the whole runtime into every test crate, and hand-rolled `noop` wakers get copy-pasted with subtle bugs. test-kit provides the deterministic tools once — runtime-portable, std-only, with assertion helpers that fail loudly.
 
-## The six functions
+## The helper surface
 
-[`busy_block_on`] drives a future to completion on the current thread; [`poll_once`] advances a future exactly one poll; [`assert_ready`] and [`assert_pending`] state expected poll outcomes; [`noop_waker`] and [`noop_context`] build the raw polling machinery.
+[`busy_block_on`] drives a future to completion on the current thread; [`poll_once`] advances a future exactly one poll; [`assert_ready`] and [`assert_pending`] state expected poll outcomes; [`noop_waker`] and [`noop_context`] build the raw polling machinery. [`future_size_bytes`], [`count_polls`], and [`assert_future_size_at_most!`] carry the ASYNC-STANDARD task-size recipe.
 
 ## Where to start
 
